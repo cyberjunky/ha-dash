@@ -1,0 +1,43 @@
+"""Constants for the Dash integration."""
+
+from __future__ import annotations
+
+from datetime import timedelta
+import logging
+
+DOMAIN = "dash"
+LOGGER = logging.getLogger(__package__)
+
+CONF_PASSWORD = "password"
+DEFAULT_PORT = 8080
+SCAN_INTERVAL = timedelta(seconds=30)
+
+# Errors that mean the password is wrong or missing: Home Assistant asks for a new password.
+AUTH_ERRORS = frozenset({"invalid_auth", "no_password"})
+
+# Remote commands and the control API path that runs each one.
+COMMANDS: dict[str, str] = {
+    "reload": "/api/reload",
+    "clear_cache": "/api/cache/clear",
+    "load_start": "/api/start/load",
+    "screen_on": "/api/screen/on",
+    "screen_off": "/api/screen/off",
+    "screen_sleep": "/api/screen/sleep",
+    "screen_wake": "/api/screen/wake",
+    "bring_to_foreground": "/api/app/foreground",
+    "send_to_background": "/api/app/background",
+    "restart_app": "/api/app/restart",
+    "android_settings": "/api/android/settings",
+}
+
+SERVICE_COMMAND = "command"
+SERVICE_LOAD_PAGE = "load_page"
+SERVICE_LOAD_START_PAGE = "load_start_page"
+SERVICE_SET_CONFIG = "set_config"
+
+# Paths that only read. Every other path changes something, so it is sent as POST.
+READ_PATHS = frozenset({"/api/status", "/api/screenshot"})
+SERVICE_SET_START_URL = "set_start_url"
+SERVICE_SHOW_MESSAGE = "show_message"
+SERVICE_SPEAK = "speak"
+SERVICE_SET_BRIGHTNESS = "set_brightness"

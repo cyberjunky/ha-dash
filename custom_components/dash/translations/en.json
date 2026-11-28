@@ -1,0 +1,261 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "DASH",
+        "description": "Enter the address and control password of the app on the frame. The password is the one you set in the app's settings.",
+        "data": {
+          "host": "Host or IP address",
+          "port": "Port",
+          "password": "Control password"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "DASH found",
+        "description": "An app on the frame was found at {host}. Enter its control password to set it up.",
+        "data": {
+          "password": "Control password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again to DASH",
+        "description": "The control password of the app on {host} has changed, or is not known here yet. Enter the password that is now set on the frame (settings page, key icon). The default password is key@DASH.",
+        "data": {
+          "password": "Control password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the app on the frame",
+      "invalid_auth": "Wrong control password",
+      "no_password": "No control password is set in the app on the frame",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This frame is already set up",
+      "reauth_successful": "Logged in again"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "url": {
+        "name": "Start URL"
+      },
+      "battery_level": {
+        "name": "Battery level"
+      },
+      "battery_temperature": {
+        "name": "Battery temperature"
+      },
+      "free_memory": {
+        "name": "Free memory"
+      },
+      "total_memory": {
+        "name": "Total memory"
+      },
+      "internal_storage_free": {
+        "name": "Internal storage free"
+      },
+      "internal_storage_total": {
+        "name": "Internal storage total"
+      },
+      "screen_brightness": {
+        "name": "Screen brightness"
+      },
+      "screen_orientation": {
+        "name": "Screen orientation"
+      },
+      "app_version": {
+        "name": "App version"
+      }
+    },
+    "binary_sensor": {
+      "plugged_in": {
+        "name": "Plugged in"
+      },
+      "battery_low": {
+        "name": "Battery low"
+      },
+      "battery_full": {
+        "name": "Battery full"
+      },
+      "power_save_mode": {
+        "name": "Power save mode"
+      },
+      "device_idle": {
+        "name": "Device idle"
+      },
+      "wifi_connected": {
+        "name": "Wi-Fi connected"
+      },
+      "device_admin": {
+        "name": "Device admin active"
+      },
+      "overlay_permission": {
+        "name": "Draw over other apps"
+      },
+      "write_settings_permission": {
+        "name": "Change system settings"
+      },
+      "remote_password_set": {
+        "name": "Control password set"
+      },
+      "default_home_app": {
+        "name": "Default home app"
+      },
+      "speech_ready": {
+        "name": "Speech ready"
+      },
+      "default_password": {
+        "name": "Default password in use"
+      },
+      "screen_on": {
+        "name": "Screen on"
+      }
+    },
+    "button": {
+      "reload": {
+        "name": "Reload"
+      },
+      "clear_cache": {
+        "name": "Clear cache"
+      },
+      "load_start": {
+        "name": "Load start URL"
+      },
+      "screen_sleep": {
+        "name": "Sleep"
+      },
+      "screen_wake": {
+        "name": "Wake"
+      },
+      "bring_to_foreground": {
+        "name": "Bring to foreground"
+      },
+      "send_to_background": {
+        "name": "Send to background"
+      },
+      "restart_app": {
+        "name": "Restart app"
+      },
+      "screen_on": {
+        "name": "Screen On"
+      },
+      "screen_off": {
+        "name": "Screen Off"
+      },
+      "android_settings": {
+        "name": "Open Android settings"
+      }
+    },
+    "number": {
+      "brightness": {
+        "name": "Brightness"
+      }
+    },
+    "text": {
+      "start_url": {
+        "name": "Start URL"
+      }
+    },
+    "image": {
+      "screenshot": {
+        "name": "Screenshot"
+      }
+    }
+  },
+  "services": {
+    "command": {
+      "name": "Send command",
+      "description": "Runs a remote command on the app on the frame.",
+      "fields": {
+        "command": {
+          "name": "Command",
+          "description": "The command to run."
+        }
+      }
+    },
+    "set_start_url": {
+      "name": "Set start URL",
+      "description": "Saves a new start URL and loads it on the frame.",
+      "fields": {
+        "url": {
+          "name": "URL",
+          "description": "The address to load, starting with http:// or https://."
+        }
+      }
+    },
+    "show_message": {
+      "name": "Show message",
+      "description": "Shows a text on the frame for a few seconds.",
+      "fields": {
+        "text": {
+          "name": "Text",
+          "description": "The text to show."
+        }
+      }
+    },
+    "speak": {
+      "name": "Speak text",
+      "description": "Reads a text out loud on the frame.",
+      "fields": {
+        "text": {
+          "name": "Text",
+          "description": "The text to read."
+        }
+      }
+    },
+    "set_brightness": {
+      "name": "Set brightness",
+      "description": "Sets the screen brightness of the frame.",
+      "fields": {
+        "value": {
+          "name": "Brightness",
+          "description": "Brightness from 0 to 255."
+        }
+      }
+    },
+    "load_page": {
+      "name": "Load page",
+      "description": "Shows any web address on the screen now. The saved start address does not change.",
+      "fields": {
+        "url": {
+          "name": "URL",
+          "description": "The address to show, starting with http:// or https://."
+        },
+        "device_id": {
+          "name": "Screens",
+          "description": "The screens to send to. Leave empty for all screens."
+        }
+      }
+    },
+    "load_start_page": {
+      "name": "Load start page",
+      "description": "Shows the start address on the screen again.",
+      "fields": {
+        "device_id": {
+          "name": "Screens",
+          "description": "The screens to send to. Leave empty for all screens."
+        }
+      }
+    },
+    "set_config": {
+      "name": "Send API command",
+      "description": "Sends any command of the DASH control API. Choose the screens, or leave them empty for all.",
+      "fields": {
+        "path": {
+          "name": "Command",
+          "description": "The command, for example reload or status."
+        },
+        "body": {
+          "name": "Body",
+          "description": "Fields to send, for example url or text."
+        },
+        "device_id": {
+          "name": "Screens",
+          "description": "The screens to send to. Leave empty for all screens."
+        }
+      }
+    }
+  }
+}

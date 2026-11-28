@@ -1,0 +1,261 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "DASH",
+        "description": "Vul het adres en het bedieningswachtwoord in van de app op de fotolijst. Dit is het wachtwoord dat je in de instellingen van de app hebt gezet.",
+        "data": {
+          "host": "Host of IP-adres",
+          "port": "Poort",
+          "password": "Bedieningswachtwoord"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "DASH gevonden",
+        "description": "Er is een app op de fotolijst gevonden op {host}. Vul het bedieningswachtwoord in om hem in te stellen.",
+        "data": {
+          "password": "Bedieningswachtwoord"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw autoriseren voor DASH",
+        "description": "Het bedieningswachtwoord van de app op {host} is gewijzigd of is hier nog niet bekend. Vul het wachtwoord in dat nu op de fotolijst is ingesteld (instellingenpagina, sleutelicoon). Het standaardwachtwoord is key@DASH.",
+        "data": {
+          "password": "Bedieningswachtwoord"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De app op de fotolijst is niet bereikbaar",
+      "invalid_auth": "Het bedieningswachtwoord is onjuist",
+      "no_password": "In de app op de fotolijst is geen bedieningswachtwoord ingesteld",
+      "unknown": "Onverwachte fout"
+    },
+    "abort": {
+      "already_configured": "Deze fotolijst is al ingesteld",
+      "reauth_successful": "Opnieuw geautoriseerd"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "url": {
+        "name": "Starturl"
+      },
+      "battery_level": {
+        "name": "Batterijniveau"
+      },
+      "battery_temperature": {
+        "name": "Batterijtemperatuur"
+      },
+      "free_memory": {
+        "name": "Vrij geheugen"
+      },
+      "total_memory": {
+        "name": "Totaal geheugen"
+      },
+      "internal_storage_free": {
+        "name": "Vrije opslag"
+      },
+      "internal_storage_total": {
+        "name": "Totale opslag"
+      },
+      "screen_brightness": {
+        "name": "Schermhelderheid"
+      },
+      "screen_orientation": {
+        "name": "Schermoriëntatie"
+      },
+      "app_version": {
+        "name": "Appversie"
+      }
+    },
+    "binary_sensor": {
+      "plugged_in": {
+        "name": "Aan de lader"
+      },
+      "battery_low": {
+        "name": "Batterij bijna leeg"
+      },
+      "battery_full": {
+        "name": "Batterij vol"
+      },
+      "power_save_mode": {
+        "name": "Energiebesparing"
+      },
+      "device_idle": {
+        "name": "Apparaat inactief"
+      },
+      "wifi_connected": {
+        "name": "Wi-Fi verbonden"
+      },
+      "device_admin": {
+        "name": "Apparaatbeheer actief"
+      },
+      "overlay_permission": {
+        "name": "Weergave boven andere apps"
+      },
+      "write_settings_permission": {
+        "name": "Systeeminstellingen wijzigen"
+      },
+      "remote_password_set": {
+        "name": "Bedieningswachtwoord ingesteld"
+      },
+      "default_home_app": {
+        "name": "Standaard startscherm"
+      },
+      "speech_ready": {
+        "name": "Spraak klaar"
+      },
+      "default_password": {
+        "name": "Standaardwachtwoord in gebruik"
+      },
+      "screen_on": {
+        "name": "Scherm aan"
+      }
+    },
+    "button": {
+      "reload": {
+        "name": "Herladen"
+      },
+      "clear_cache": {
+        "name": "Cache wissen"
+      },
+      "load_start": {
+        "name": "Startpagina laden"
+      },
+      "screen_sleep": {
+        "name": "Slapen"
+      },
+      "screen_wake": {
+        "name": "Wekken"
+      },
+      "bring_to_foreground": {
+        "name": "Naar voren halen"
+      },
+      "send_to_background": {
+        "name": "Naar achtergrond"
+      },
+      "restart_app": {
+        "name": "App herstarten"
+      },
+      "screen_on": {
+        "name": "Scherm aan"
+      },
+      "screen_off": {
+        "name": "Scherm uit"
+      },
+      "android_settings": {
+        "name": "Android-instellingen openen"
+      }
+    },
+    "number": {
+      "brightness": {
+        "name": "Helderheid"
+      }
+    },
+    "text": {
+      "start_url": {
+        "name": "Starturl"
+      }
+    },
+    "image": {
+      "screenshot": {
+        "name": "Schermafbeelding"
+      }
+    }
+  },
+  "services": {
+    "command": {
+      "name": "Opdracht sturen",
+      "description": "Voert een opdracht op afstand uit in de app op de fotolijst.",
+      "fields": {
+        "command": {
+          "name": "Opdracht",
+          "description": "De opdracht die wordt uitgevoerd."
+        }
+      }
+    },
+    "set_start_url": {
+      "name": "Starturl instellen",
+      "description": "Slaat een nieuwe starturl op en laadt die op de fotolijst.",
+      "fields": {
+        "url": {
+          "name": "URL",
+          "description": "Het adres dat wordt geladen, beginnend met http:// of https://."
+        }
+      }
+    },
+    "show_message": {
+      "name": "Bericht tonen",
+      "description": "Toont een tekst op de fotolijst gedurende enkele seconden.",
+      "fields": {
+        "text": {
+          "name": "Tekst",
+          "description": "De tekst die wordt getoond."
+        }
+      }
+    },
+    "speak": {
+      "name": "Tekst uitspreken",
+      "description": "Leest een tekst hardop voor op de fotolijst.",
+      "fields": {
+        "text": {
+          "name": "Tekst",
+          "description": "De tekst die wordt voorgelezen."
+        }
+      }
+    },
+    "set_brightness": {
+      "name": "Helderheid instellen",
+      "description": "Stelt de schermhelderheid van de fotolijst in.",
+      "fields": {
+        "value": {
+          "name": "Helderheid",
+          "description": "Helderheid van 0 tot en met 255."
+        }
+      }
+    },
+    "load_page": {
+      "name": "Pagina laden",
+      "description": "Toont nu een willekeurig webadres op het scherm. De opgeslagen startpagina verandert niet.",
+      "fields": {
+        "url": {
+          "name": "URL",
+          "description": "Het adres dat wordt getoond, beginnend met http:// of https://."
+        },
+        "device_id": {
+          "name": "Schermen",
+          "description": "De schermen waarnaar het gaat. Leeg laten voor alle schermen."
+        }
+      }
+    },
+    "load_start_page": {
+      "name": "Startpagina laden",
+      "description": "Toont het startadres weer op het scherm.",
+      "fields": {
+        "device_id": {
+          "name": "Schermen",
+          "description": "De schermen waarnaar het gaat. Leeg laten voor alle schermen."
+        }
+      }
+    },
+    "set_config": {
+      "name": "API-opdracht sturen",
+      "description": "Stuurt een willekeurige opdracht van de DASH-API. Kies de schermen, of laat ze leeg voor alle schermen.",
+      "fields": {
+        "path": {
+          "name": "Opdracht",
+          "description": "De opdracht, bijvoorbeeld reload of status."
+        },
+        "body": {
+          "name": "Inhoud",
+          "description": "Velden die worden meegestuurd, bijvoorbeeld url of text."
+        },
+        "device_id": {
+          "name": "Schermen",
+          "description": "De schermen waarnaar het gaat. Leeg laten voor alle schermen."
+        }
+      }
+    }
+  }
+}
