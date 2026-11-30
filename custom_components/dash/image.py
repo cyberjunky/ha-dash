@@ -14,7 +14,7 @@ from homeassistant.util import dt as dt_util
 
 from .api import DashApi, DashError
 from .const import DOMAIN, LOGGER
-from .entity import device_info
+from .device import device_info
 
 # A new screenshot is taken at most this often.
 SCREENSHOT_MAX_AGE = timedelta(minutes=5)
@@ -27,7 +27,7 @@ async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
     runtime = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([DashScreenshot(hass, entry, runtime.api)])
+    async_add_entities([DashScreenshot(hass, entry, runtime.api, runtime.coordinator.data)])
 
 
 class DashScreenshot(ImageEntity):
@@ -37,11 +37,13 @@ class DashScreenshot(ImageEntity):
     _attr_translation_key = "screenshot"
     _attr_content_type = "image/png"
 
-    def __init__(self, hass: HomeAssistant, entry: ConfigEntry, api: DashApi) -> None:
+    def __init__(
+        self, hass: HomeAssistant, entry: ConfigEntry, api: DashApi, api_status: dict | None = None
+    ) -> None:
         super().__init__(hass)
         self._api = api
         self._attr_unique_id = f"{entry.entry_id}_screenshot"
-        self._attr_device_info = device_info(entry)
+        self._attr_device_info = device_info(entry, api_status)
         self._image: bytes | None = None
         self._last_requested: datetime | None = None
         self._lock = asyncio.Lock()

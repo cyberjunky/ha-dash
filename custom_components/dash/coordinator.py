@@ -8,10 +8,12 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import DashApi, DashError
 from .const import AUTH_ERRORS, DOMAIN, LOGGER, SCAN_INTERVAL
+from .device import device_info
 
 
 class DashCoordinator(DataUpdateCoordinator[dict[str, Any]]):
@@ -29,8 +31,15 @@ class DashCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _async_update_data(self) -> dict[str, Any]:
         try:
-            return await self.api.get_status()
+            status = await self.api.get_status()
         except DashError as err:
             if err.code in AUTH_ERRORS:
                 raise ConfigEntryAuthFailed(str(err)) from err
             raise UpdateFailed(str(err)) from err
+        # The registry gets updated when the app reports a change, such as a new version
+        if self.config_entry is not None:
+            dr.async_get(self.hass).async_get_or_create(
+                config_entry_id=self.config_entry.entry_id,
+                **device_info(self.config_entry, status),
+            )
+        return status

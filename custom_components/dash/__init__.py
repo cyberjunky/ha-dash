@@ -30,7 +30,7 @@ from .const import (
     SERVICE_SPEAK,
 )
 from .coordinator import DashCoordinator
-from .entity import device_info
+from .device import device_info
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
@@ -64,7 +64,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data[DOMAIN][entry.entry_id] = DashRuntime(api, coordinator)
 
     # Keep the device link (configuration URL) in step with the current address.
-    dr.async_get(hass).async_get_or_create(config_entry_id=entry.entry_id, **device_info(entry))
+    dr.async_get(hass).async_get_or_create(
+        config_entry_id=entry.entry_id, **device_info(entry, coordinator.data)
+    )
     entry.async_on_unload(entry.add_update_listener(_async_entry_updated))
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
