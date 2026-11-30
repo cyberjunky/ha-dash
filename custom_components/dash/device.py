@@ -23,7 +23,7 @@ def device_info(entry: ConfigEntry, status: dict[str, Any] | None = None) -> Dev
         manufacturer=_text(status, "manufacturer") or "Dash",
         model=_text(status, "model") or DEFAULT_MODEL,
         sw_version=_text(status, "appVersion") or None,
-        hw_version=_text(status, "androidVersion") or None,
+        hw_version=_hardware(status) or None,
         serial_number=_text(status, "deviceId") or None,
         configuration_url=f"http://{entry.data[CONF_HOST]}:{entry.data[CONF_PORT]}/",
     )
@@ -31,6 +31,18 @@ def device_info(entry: ConfigEntry, status: dict[str, Any] | None = None) -> Dev
     if mac and mac != NO_MAC.lower():
         info["connections"] = {(CONNECTION_NETWORK_MAC, mac)}
     return info
+
+
+def _hardware(status: dict[str, Any]) -> str:
+    """Processor, core count, ABI and Android version, for example 'mt6735, 4 cores, armeabi-v7a, Android 6.0.1 (API 23)'."""
+    cores = status.get("cpuCores")
+    parts = [
+        _text(status, "processor"),
+        f"{cores} cores" if isinstance(cores, int) and cores > 0 else "",
+        _text(status, "cpuAbi"),
+        _text(status, "androidVersion"),
+    ]
+    return ", ".join(part for part in parts if part)
 
 
 def _text(status: dict[str, Any], key: str) -> str:
