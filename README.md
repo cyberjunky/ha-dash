@@ -28,7 +28,7 @@ After you change the password on the frame, Home Assistant shows a re-authorizat
 | Platform | Entities |
 |----------|----------|
 | Text | Start URL. Type a new address and press Enter; the app saves it and loads it. |
-| Image | Screenshot of the screen. A new picture is taken only when the image is requested, and at most every 5 minutes. Nothing is captured in the background. |
+| Image | Screenshot of the screen. While the image is in use (requested in the last 15 minutes) a new picture is taken at most every 5 minutes. When nobody looks at it, nothing is captured. |
 | Number | Brightness (0 to 255). |
 | Button | Screen On, Screen Off, Sleep, Wake, Reload, Clear cache, Load start URL, Restart app, Open Android settings, Bring to foreground, Send to background. Screen Off uses device admin. |
 | Sensor | Start URL, battery level and temperature, free and total memory, internal storage, screen brightness and orientation, app version. |
