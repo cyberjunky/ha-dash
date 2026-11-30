@@ -28,8 +28,8 @@ After you change the password on the frame, Home Assistant shows a re-authorizat
 | Platform | Entities |
 |----------|----------|
 | Text | Start URL. Type a new address and press Enter; the app saves it and loads it. |
+| Image | Screenshot of the screen. Taken every 5 minutes in the background, so opening the entity does not ask the frame for a new picture. |
 | Number | Brightness (0 to 255). |
-| Image | Screenshot of the screen, taken when you open it. |
 | Button | Screen On, Screen Off, Sleep, Wake, Reload, Clear cache, Load start URL, Restart app, Open Android settings, Bring to foreground, Send to background. Screen Off uses device admin. |
 | Sensor | Start URL, battery level and temperature, free and total memory, internal storage, screen brightness and orientation, app version. |
 | Binary sensor | Screen on, plugged in, battery low and full, screen on, power save mode, device idle, Wi-Fi connected, device admin, draw over other apps, change system settings, control password set, default home app, speech ready. |
