@@ -1,36 +1,8 @@
-# Changelog
-
-All notable changes to the DASH Home Assistant integration (`custom_components/dash`).
+# Latest changes
 
 ## 0.1.17
 
 ### New
 - Screen light entity: turns the screen of the frame on and off, and sets its brightness. Works with Adaptive Lighting.
 
-## 0.1.16
-
-### New
-- Update entity for the app on the frame: shows the installed app version and starts an update from Home Assistant. Not released yet; on branch `feature/update-entity`.
-
-## 0.1.15
-
-### New
-- Screen hardware in the device info: processor, core count, CPU ABI and Android version.
-
-### Changed
-- The device MAC address is only linked when the app reports a real address, not the placeholder Android 6 uses.
-
-## 0.1.14
-
-### New
-- Static device facts (manufacturer, model, Android version, serial number, configuration URL) are kept in the device registry.
-
-## Earlier
-
-### New
-- DASH Home Assistant integration: sensors, binary sensors, buttons, number and text entities, services for remote commands, messages, speech and brightness.
-- Screenshot entity. It takes a picture on request, keeps it for five minutes, and refreshes every five minutes only while it is in use (requested in the last 15 minutes).
-
-## Breaking
-
-- None so far.
+Full history: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md)
