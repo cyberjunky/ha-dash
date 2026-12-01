@@ -31,6 +31,7 @@ from .const import (
 )
 from .coordinator import DashCoordinator
 from .device import device_info
+from .ws import DashSocket
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
@@ -64,6 +65,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     coordinator = DashCoordinator(hass, api, entry)
     await coordinator.async_config_entry_first_refresh()
     hass.data[DOMAIN][entry.entry_id] = DashRuntime(api, coordinator)
+    socket = DashSocket(hass, coordinator, entry.data[CONF_HOST], entry.data[CONF_PORT], entry.data[CONF_PASSWORD])
+    entry.async_create_background_task(hass, socket.run(), f"{DOMAIN}_websocket")
 
     # Keep the device link (configuration URL) in step with the current address.
     dr.async_get(hass).async_get_or_create(

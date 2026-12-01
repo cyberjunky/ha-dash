@@ -1,4 +1,4 @@
-"""Polls the status of one Dash device."""
+"""Holds the status of one Dash device. The app pushes changes; a refresh asks for it once."""
 
 from __future__ import annotations
 
@@ -12,12 +12,12 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import DashApi, DashError
-from .const import AUTH_ERRORS, DOMAIN, LOGGER, SCAN_INTERVAL
+from .const import AUTH_ERRORS, DOMAIN, LOGGER
 from .device import device_info
 
 
 class DashCoordinator(DataUpdateCoordinator[dict[str, Any]]):
-    """Fetches /api/status every SCAN_INTERVAL."""
+    """Fetches /api/status on demand. The websocket keeps the data up to date between those."""
 
     def __init__(self, hass: HomeAssistant, api: DashApi, entry: ConfigEntry) -> None:
         super().__init__(
@@ -25,7 +25,7 @@ class DashCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             LOGGER,
             config_entry=entry,
             name=f"{DOMAIN} {entry.data[CONF_HOST]}",
-            update_interval=SCAN_INTERVAL,
+            update_interval=None,
         )
         self.api = api
 

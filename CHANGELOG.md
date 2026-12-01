@@ -1,9 +1,12 @@
 # Latest changes
 
-## 0.1.19
+## 0.1.20
 
 ### New
-- Media player entity: shows a web address on the screen (play), goes back to the start address (stop), and turns the screen on and off. Volume and audio streams are not supported yet.
-- The media browser lists the start address, so it can be played again.
+- Websocket connection to the app on port 8080 (`/ws`). The app pushes changes, so the integration no longer polls.
+- Media player: volume level, volume steps and mute.
+
+### Changed
+- The status is no longer polled every 30 seconds. Entities update as soon as the app reports a change.
 
 Full history: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md)

@@ -27,6 +27,9 @@ SUPPORTED_FEATURES = (
     | MediaPlayerEntityFeature.PLAY_MEDIA
     | MediaPlayerEntityFeature.STOP
     | MediaPlayerEntityFeature.BROWSE_MEDIA
+    | MediaPlayerEntityFeature.VOLUME_SET
+    | MediaPlayerEntityFeature.VOLUME_MUTE
+    | MediaPlayerEntityFeature.VOLUME_STEP
 )
 
 START_ID = "start"
@@ -88,6 +91,42 @@ class DashMediaPlayer(DashEntity, MediaPlayerEntity):
             children=children,
             children_media_class=MediaClass.URL,
         )
+
+    @property
+    def volume_level(self) -> float | None:
+        """The media volume from 0 to 1, as the app reports it."""
+        level = self.status.get("mediaVolume")
+        maximum = self.status.get("mediaVolumeMax")
+        if not isinstance(level, (int, float)) or not isinstance(maximum, (int, float)) or maximum <= 0:
+            return None
+        return min(max(level / maximum, 0.0), 1.0)
+
+    @property
+    def is_volume_muted(self) -> bool | None:
+        value = self.status.get("mediaMuted")
+        return value if isinstance(value, bool) else None
+
+    async def async_set_volume_level(self, volume: float) -> None:
+        maximum = self.status.get("mediaVolumeMax")
+        if not isinstance(maximum, (int, float)) or maximum <= 0:
+            raise HomeAssistantError("DASH does not report the volume maximum yet")
+        await self._volume({"value": str(round(min(max(volume, 0.0), 1.0) * maximum))})
+
+    async def async_mute_volume(self, mute: bool) -> None:
+        await self._volume({"mute": "true" if mute else "false"})
+
+    async def async_volume_up(self) -> None:
+        await self._volume({"step": "up"})
+
+    async def async_volume_down(self) -> None:
+        await self._volume({"step": "down"})
+
+    async def _volume(self, form: dict[str, str]) -> None:
+        try:
+            await self.coordinator.api.post("/api/volume", form)
+        except DashError as err:
+            raise HomeAssistantError(f"DASH volume change failed: {err}") from err
+        await self.coordinator.async_request_refresh()
 
     @property
     def media_content_id(self) -> str | None:

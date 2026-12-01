@@ -40,13 +40,13 @@ After you change the password on the device, Home Assistant shows a re-authoriza
 | Text | Start URL. Type a new address and press Enter; the app saves it and loads it. |
 | Image | Screenshot of the screen. While the image is in use (requested in the last 15 minutes) a new picture is taken at most every 5 minutes. When nobody looks at it, nothing is captured. |
 | Number | Brightness (0 to 255). |
-| Media player | Shows a web address on the screen (play), goes back to the start address (stop), and turns the screen on and off. Only web addresses are accepted. Volume and audio streams are not supported yet. |
+| Media player | Shows a web address on the screen (play), goes back to the start address (stop), turns the screen on and off, and sets the media volume, steps it, and mutes it. Only web addresses are accepted. Audio streams are not supported yet. |
 | Light | Screen. A combination of the screen on and off function and the brightness of the screen, so you can control both with one entity. Turning it on wakes the screen; turning it off puts the screen off and keeps the brightness. This makes automatic brightness possible through external integrations such as Adaptive Lighting. |
 | Button | Screen On, Screen Off, Reload, Clear cache, Load start URL, Restart app, Open Android settings, Bring to foreground, Send to background. Screen Off uses device admin. |
 | Sensor | Start URL, battery level and temperature, free and total memory, internal storage, screen brightness and orientation, app version. |
 | Binary sensor | Screen on, plugged in, battery low and full, screen on, power save mode, device idle, Wi-Fi connected, device admin, draw over other apps, change system settings, control password set, default home app, speech ready. |
 
-The sensors refresh every 30 seconds. Changes you make from Home Assistant refresh them at once.
+The app pushes its state over a websocket on port 8080 (`/ws`), so the sensors update as soon as something changes, without polling. The integration reconnects by itself, and the entities become unavailable while the app cannot be reached. Changes you make from Home Assistant refresh the state at once.
 
 ## Services
 

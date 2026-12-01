@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
 import logging
 
 DOMAIN = "dash"
@@ -10,7 +9,6 @@ LOGGER = logging.getLogger(__package__)
 
 CONF_PASSWORD = "password"
 DEFAULT_PORT = 8080
-SCAN_INTERVAL = timedelta(seconds=30)
 
 # Errors that mean the password is wrong or missing: Home Assistant asks for a new password.
 AUTH_ERRORS = frozenset({"invalid_auth", "no_password"})
