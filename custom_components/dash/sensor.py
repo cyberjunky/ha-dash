@@ -30,17 +30,13 @@ class DashSensorDescription(SensorEntityDescription):
 
 SENSORS: tuple[DashSensorDescription, ...] = (
     DashSensorDescription(
-        key="url",
-        translation_key="url",
-        data_key="url",
-    ),
-    DashSensorDescription(
         key="battery_level",
         translation_key="battery_level",
         data_key="batteryLevel",
         device_class=SensorDeviceClass.BATTERY,
         native_unit_of_measurement=PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
+        entity_registry_enabled_default=False,
     ),
     DashSensorDescription(
         key="battery_temperature",
@@ -50,6 +46,7 @@ SENSORS: tuple[DashSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
     ),
     DashSensorDescription(
         key="free_memory",
@@ -59,6 +56,7 @@ SENSORS: tuple[DashSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfInformation.MEGABYTES,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
     ),
     DashSensorDescription(
         key="total_memory",
@@ -68,6 +66,7 @@ SENSORS: tuple[DashSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfInformation.MEGABYTES,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
     ),
     DashSensorDescription(
         key="internal_storage_free",
@@ -77,6 +76,7 @@ SENSORS: tuple[DashSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfInformation.MEGABYTES,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
     ),
     DashSensorDescription(
         key="internal_storage_total",
@@ -86,23 +86,12 @@ SENSORS: tuple[DashSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfInformation.MEGABYTES,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
-    ),
-    DashSensorDescription(
-        key="screen_brightness",
-        translation_key="screen_brightness",
-        data_key="screenBrightness",
-        state_class=SensorStateClass.MEASUREMENT,
+        entity_registry_enabled_default=False,
     ),
     DashSensorDescription(
         key="screen_orientation",
         translation_key="screen_orientation",
         data_key="screenOrientation",
-        entity_category=EntityCategory.DIAGNOSTIC,
-    ),
-    DashSensorDescription(
-        key="app_version",
-        translation_key="app_version",
-        data_key="appVersion",
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
 )

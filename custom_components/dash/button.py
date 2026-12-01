@@ -26,6 +26,8 @@ class DashButton(DashEntity, ButtonEntity):
         super().__init__(coordinator, entry, f"button_{command}")
         self._command = command
         self._attr_translation_key = command
+        if command in ("screen_on", "screen_off"):
+            self._attr_entity_registry_enabled_default = False
 
     async def async_press(self) -> None:
         await self.coordinator.api.post(COMMANDS[self._command])

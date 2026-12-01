@@ -33,6 +33,7 @@ class DashScreenLight(DashEntity, LightEntity):
     """The screen of the device. Off puts the screen off and keeps the brightness."""
 
     _attr_translation_key = "screen"
+    _attr_icon = "mdi:tablet"
     _attr_color_mode = ColorMode.BRIGHTNESS
     _attr_supported_color_modes = {ColorMode.BRIGHTNESS}
 

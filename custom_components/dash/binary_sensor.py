@@ -24,6 +24,7 @@ class DashBinarySensorDescription(BinarySensorEntityDescription):
     """A binary sensor with the name of its field in the status JSON."""
 
     data_key: str
+    invert: bool = False
 
 
 BINARY_SENSORS: tuple[DashBinarySensorDescription, ...] = (
@@ -31,7 +32,7 @@ BINARY_SENSORS: tuple[DashBinarySensorDescription, ...] = (
         key="default_password",
         translation_key="default_password",
         data_key="remotePasswordDefault",
-        device_class=BinarySensorDeviceClass.PROBLEM,
+        invert=True,
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
     DashBinarySensorDescription(
@@ -39,34 +40,27 @@ BINARY_SENSORS: tuple[DashBinarySensorDescription, ...] = (
         translation_key="plugged_in",
         data_key="pluggedIn",
         device_class=BinarySensorDeviceClass.BATTERY_CHARGING,
+        entity_registry_enabled_default=False,
     ),
     DashBinarySensorDescription(
         key="battery_low",
         translation_key="battery_low",
         data_key="batteryLow",
         device_class=BinarySensorDeviceClass.BATTERY,
+        entity_registry_enabled_default=False,
     ),
     DashBinarySensorDescription(
         key="battery_full",
         translation_key="battery_full",
         data_key="batteryFull",
-    ),
-    DashBinarySensorDescription(
-        key="screen_on",
-        translation_key="screen_on",
-        data_key="screenOn",
+        entity_registry_enabled_default=False,
     ),
     DashBinarySensorDescription(
         key="power_save_mode",
         translation_key="power_save_mode",
         data_key="powerSaveMode",
         entity_category=EntityCategory.DIAGNOSTIC,
-    ),
-    DashBinarySensorDescription(
-        key="device_idle",
-        translation_key="device_idle",
-        data_key="deviceIdle",
-        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
     ),
     DashBinarySensorDescription(
         key="wifi_connected",
@@ -110,6 +104,7 @@ BINARY_SENSORS: tuple[DashBinarySensorDescription, ...] = (
         translation_key="speech_ready",
         data_key="speechReady",
         entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
     ),
 )
 
@@ -138,4 +133,6 @@ class DashBinarySensor(DashEntity, BinarySensorEntity):
     @property
     def is_on(self) -> bool | None:
         value = self.status.get(self.entity_description.data_key)
-        return None if value is None else bool(value)
+        if value is None:
+            return None
+        return (not value) if self.entity_description.invert else bool(value)

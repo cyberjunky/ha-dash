@@ -38,9 +38,6 @@
   },
   "entity": {
     "sensor": {
-      "url": {
-        "name": "Starturl"
-      },
       "battery_level": {
         "name": "Batterijniveau"
       },
@@ -59,14 +56,8 @@
       "internal_storage_total": {
         "name": "Totale opslag"
       },
-      "screen_brightness": {
-        "name": "Schermhelderheid"
-      },
       "screen_orientation": {
         "name": "Schermoriëntatie"
-      },
-      "app_version": {
-        "name": "Appversie"
       }
     },
     "binary_sensor": {
@@ -82,20 +73,17 @@
       "power_save_mode": {
         "name": "Energiebesparing"
       },
-      "device_idle": {
-        "name": "Apparaat inactief"
-      },
       "wifi_connected": {
         "name": "Wi-Fi verbonden"
       },
       "device_admin": {
-        "name": "Apparaatbeheer actief"
+        "name": "Admin rechten ingesteld"
       },
       "overlay_permission": {
-        "name": "Weergave boven andere apps"
+        "name": "Weergaverechten ingesteld"
       },
       "write_settings_permission": {
-        "name": "Systeeminstellingen wijzigen"
+        "name": "Systeeminstellingen-rechten ingesteld"
       },
       "remote_password_set": {
         "name": "Bedieningswachtwoord ingesteld"
@@ -107,10 +95,7 @@
         "name": "Spraak klaar"
       },
       "default_password": {
-        "name": "Standaardwachtwoord in gebruik"
-      },
-      "screen_on": {
-        "name": "Scherm aan"
+        "name": "Standaardwachtwoord gewijzigd (veilig)"
       }
     },
     "button": {

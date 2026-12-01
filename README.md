@@ -43,8 +43,8 @@ After you change the password on the device, Home Assistant shows a re-authoriza
 | Media player | Shows a web address on the screen (play), goes back to the start address (stop), turns the screen on and off, and sets the media volume, steps it, and mutes it. Only web addresses are accepted. Audio streams are not supported yet. |
 | Light | Screen. A combination of the screen on and off function and the brightness of the screen, so you can control both with one entity. Turning it on wakes the screen; turning it off puts the screen off and keeps the brightness. This makes automatic brightness possible through external integrations such as Adaptive Lighting. |
 | Button | Screen On, Screen Off, Reload, Clear cache, Load start URL, Restart app, Open Android settings, Bring to foreground, Send to background. Screen Off uses device admin. |
-| Sensor | Start URL, battery level and temperature, free and total memory, internal storage, screen brightness and orientation, app version. |
-| Binary sensor | Screen on, plugged in, battery low and full, screen on, power save mode, device idle, Wi-Fi connected, device admin, draw over other apps, change system settings, control password set, default home app, speech ready. |
+| Sensor | Battery level and temperature, free and total memory, internal storage, screen orientation. The battery, memory and storage sensors are off by default. |
+| Binary sensor | Default password changed (safe), plugged in, battery low and full, power save mode, Wi-Fi connected, admin rights set, overlay rights set, write settings rights set, control password set, default home app, speech ready. The battery and power sensors, power save mode and speech ready are off by default. |
 
 The app pushes its state over a websocket on port 8080 (`/ws`), so the sensors update as soon as something changes, without polling. The integration reconnects by itself, and the entities become unavailable while the app cannot be reached. Changes you make from Home Assistant refresh the state at once.
 

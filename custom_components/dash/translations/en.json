@@ -38,9 +38,6 @@
   },
   "entity": {
     "sensor": {
-      "url": {
-        "name": "Start URL"
-      },
       "battery_level": {
         "name": "Battery level"
       },
@@ -59,14 +56,8 @@
       "internal_storage_total": {
         "name": "Internal storage total"
       },
-      "screen_brightness": {
-        "name": "Screen brightness"
-      },
       "screen_orientation": {
         "name": "Screen orientation"
-      },
-      "app_version": {
-        "name": "App version"
       }
     },
     "binary_sensor": {
@@ -82,20 +73,17 @@
       "power_save_mode": {
         "name": "Power save mode"
       },
-      "device_idle": {
-        "name": "Device idle"
-      },
       "wifi_connected": {
         "name": "Wi-Fi connected"
       },
       "device_admin": {
-        "name": "Device admin active"
+        "name": "Admin rights set"
       },
       "overlay_permission": {
-        "name": "Draw over other apps"
+        "name": "Overlay rights set"
       },
       "write_settings_permission": {
-        "name": "Change system settings"
+        "name": "Write settings rights set"
       },
       "remote_password_set": {
         "name": "Control password set"
@@ -107,10 +95,7 @@
         "name": "Speech ready"
       },
       "default_password": {
-        "name": "Default password in use"
-      },
-      "screen_on": {
-        "name": "Screen on"
+        "name": "Default password changed (safe)"
       }
     },
     "button": {

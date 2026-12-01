@@ -1,12 +1,14 @@
 # Latest changes
 
-## 0.1.20
-
-### New
-- Websocket connection to the app on port 8080 (`/ws`). The app pushes changes, so the integration no longer polls.
-- Media player: volume level, volume steps and mute.
+## 0.1.21
 
 ### Changed
-- The status is no longer polled every 30 seconds. Entities update as soon as the app reports a change.
+- The light has a tablet icon.
+- Sensors removed: start URL, screen brightness, app version, screen on, device idle. Use the start URL text entity, the screen light, and the media player instead.
+- Renamed: the permission sensors (admin, overlay, write settings) and the default password sensor, which now reads "changed (safe)" and is on when the password was changed.
+- Off by default: the screen on and screen off buttons, the battery, power and charger sensors, memory and storage sensors, power save mode and speech ready.
+
+### Breaking
+- Automations that use the removed sensors must use the replacements above.
 
 Full history: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md)
