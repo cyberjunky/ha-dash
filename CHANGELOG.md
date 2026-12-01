@@ -17,16 +17,13 @@ All notable changes to the DASH Home Assistant integration (`custom_components/d
 ### New
 - Screen hardware in the device info: processor, core count, CPU ABI and Android version.
 
-### Fixed
+### Changed
 - The device MAC address is only linked when the app reports a real address, not the placeholder Android 6 uses.
 
 ## 0.1.14
 
 ### New
 - Static device facts (manufacturer, model, Android version, serial number, configuration URL) are kept in the device registry.
-
-### Changed
-- Entities take their device information from the device registry module.
 
 ## Earlier
 
