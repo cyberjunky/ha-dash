@@ -162,6 +162,11 @@
       "screenshot": {
         "name": "Screenshot"
       }
+    },
+    "light": {
+      "screen": {
+        "name": "Screen"
+      }
     }
   },
   "services": {

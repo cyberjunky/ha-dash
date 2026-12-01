@@ -162,6 +162,11 @@
       "screenshot": {
         "name": "Schermafbeelding"
       }
+    },
+    "light": {
+      "screen": {
+        "name": "Scherm"
+      }
     }
   },
   "services": {
