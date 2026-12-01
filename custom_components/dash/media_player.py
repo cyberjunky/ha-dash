@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.components.media_player import (
+    BrowseMedia,
+    MediaClass,
     MediaPlayerEntity,
     MediaPlayerEntityFeature,
     MediaPlayerState,
@@ -24,7 +26,10 @@ SUPPORTED_FEATURES = (
     | MediaPlayerEntityFeature.TURN_OFF
     | MediaPlayerEntityFeature.PLAY_MEDIA
     | MediaPlayerEntityFeature.STOP
+    | MediaPlayerEntityFeature.BROWSE_MEDIA
 )
+
+START_ID = "start"
 
 
 async def async_setup_entry(
@@ -53,6 +58,36 @@ class DashMediaPlayer(DashEntity, MediaPlayerEntity):
         if self._playing_url:
             return MediaPlayerState.PLAYING
         return MediaPlayerState.ON
+
+    async def async_browse_media(
+        self,
+        media_content_type: str | None = None,
+        media_content_id: str | None = None,
+    ) -> BrowseMedia:
+        """Lists the start address of the screen, which can be played again."""
+        start_url = self.status.get("url") or None
+        children = []
+        if start_url:
+            children.append(
+                BrowseMedia(
+                    media_class=MediaClass.URL,
+                    media_content_type="url",
+                    media_content_id=start_url,
+                    title="Start address",
+                    can_play=True,
+                    can_expand=False,
+                )
+            )
+        return BrowseMedia(
+            media_class=MediaClass.APP,
+            media_content_type="app",
+            media_content_id=START_ID,
+            title=self.name or "DASH",
+            can_play=False,
+            can_expand=True,
+            children=children,
+            children_media_class=MediaClass.URL,
+        )
 
     @property
     def media_content_id(self) -> str | None:
