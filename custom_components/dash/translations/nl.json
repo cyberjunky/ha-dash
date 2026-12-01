@@ -161,6 +161,11 @@
       "screen": {
         "name": "Scherm"
       }
+    },
+    "media_player": {
+      "player": {
+        "name": "Speler"
+      }
     }
   },
   "services": {

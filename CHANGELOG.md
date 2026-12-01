@@ -1,8 +1,8 @@
 # Latest changes
 
-## 0.1.18
+## 0.1.19
 
-### Breaking
-- The Sleep and Wake buttons and the `screen_sleep` and `screen_wake` commands are removed. Use the screen light entity to turn the screen on and off, or the Screen On and Screen Off buttons.
+### New
+- Media player entity: shows a web address on the screen (play), goes back to the start address (stop), and turns the screen on and off. Volume and audio streams are not supported yet.
 
 Full history: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md)
