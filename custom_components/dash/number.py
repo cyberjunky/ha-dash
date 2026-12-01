@@ -20,7 +20,7 @@ async def async_setup_entry(
 
 
 class DashBrightness(DashEntity, NumberEntity):
-    """Screen brightness of the frame."""
+    """Screen brightness of the device."""
 
     _attr_translation_key = "brightness"
     _attr_native_min_value = 0

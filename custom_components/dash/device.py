@@ -1,4 +1,4 @@
-"""The device registry entry of one Dash app: the static facts about the frame."""
+"""The device registry entry of one Dash app: the static facts about the device."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, Device
 
 from .const import DOMAIN
 
-DEFAULT_MODEL = "Android kiosk app for photo frames"
+DEFAULT_MODEL = "Android kiosk app"
 NO_MAC = "02:00:00:00:00:00"
 
 

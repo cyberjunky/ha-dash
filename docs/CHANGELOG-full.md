@@ -5,12 +5,12 @@ All notable changes to the DASH Home Assistant integration (`custom_components/d
 ## 0.1.17
 
 ### New
-- Screen light entity: turns the screen of the frame on and off, and sets its brightness. Works with Adaptive Lighting.
+- Screen light entity: turns the screen of the device on and off, and sets its brightness. Works with Adaptive Lighting.
 
 ## 0.1.16
 
 ### New
-- Update entity for the app on the frame: shows the installed app version and starts an update from Home Assistant. Not released yet; on branch `feature/update-entity`.
+- Update entity for the app on the device: shows the installed app version and starts an update from Home Assistant. Not released yet; on branch `feature/update-entity`.
 
 ## 0.1.15
 

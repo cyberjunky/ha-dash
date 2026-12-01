@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "DASH",
-        "description": "Vul het adres en het bedieningswachtwoord in van de app op de fotolijst. Dit is het wachtwoord dat je in de instellingen van de app hebt gezet.",
+        "description": "Vul het adres en het bedieningswachtwoord in van de app op het apparaat. Dit is het wachtwoord dat je in de instellingen van de app hebt gezet.",
         "data": {
           "host": "Host of IP-adres",
           "port": "Poort",
@@ -12,27 +12,27 @@
       },
       "zeroconf_confirm": {
         "title": "DASH gevonden",
-        "description": "Er is een app op de fotolijst gevonden op {host}. Vul het bedieningswachtwoord in om hem in te stellen.",
+        "description": "Er is een app op het apparaat gevonden op {host}. Vul het bedieningswachtwoord in om hem in te stellen.",
         "data": {
           "password": "Bedieningswachtwoord"
         }
       },
       "reauth_confirm": {
         "title": "Opnieuw autoriseren voor DASH",
-        "description": "Het bedieningswachtwoord van de app op {host} is gewijzigd of is hier nog niet bekend. Vul het wachtwoord in dat nu op de fotolijst is ingesteld (instellingenpagina, sleutelicoon). Het standaardwachtwoord is key@DASH.",
+        "description": "Het bedieningswachtwoord van de app op {host} is gewijzigd of is hier nog niet bekend. Vul het wachtwoord in dat nu op het apparaat is ingesteld (instellingenpagina, sleutelicoon). Het standaardwachtwoord is key@DASH.",
         "data": {
           "password": "Bedieningswachtwoord"
         }
       }
     },
     "error": {
-      "cannot_connect": "De app op de fotolijst is niet bereikbaar",
+      "cannot_connect": "De app op het apparaat is niet bereikbaar",
       "invalid_auth": "Het bedieningswachtwoord is onjuist",
-      "no_password": "In de app op de fotolijst is geen bedieningswachtwoord ingesteld",
+      "no_password": "In de app op het apparaat is geen bedieningswachtwoord ingesteld",
       "unknown": "Onverwachte fout"
     },
     "abort": {
-      "already_configured": "Deze fotolijst is al ingesteld",
+      "already_configured": "Dit apparaat is al ingesteld",
       "reauth_successful": "Opnieuw geautoriseerd"
     }
   },
@@ -172,7 +172,7 @@
   "services": {
     "command": {
       "name": "Opdracht sturen",
-      "description": "Voert een opdracht op afstand uit in de app op de fotolijst.",
+      "description": "Voert een opdracht op afstand uit in de app op het apparaat.",
       "fields": {
         "command": {
           "name": "Opdracht",
@@ -182,7 +182,7 @@
     },
     "set_start_url": {
       "name": "Starturl instellen",
-      "description": "Slaat een nieuwe starturl op en laadt die op de fotolijst.",
+      "description": "Slaat een nieuwe starturl op en laadt die op het apparaat.",
       "fields": {
         "url": {
           "name": "URL",
@@ -192,7 +192,7 @@
     },
     "show_message": {
       "name": "Bericht tonen",
-      "description": "Toont een tekst op de fotolijst gedurende enkele seconden.",
+      "description": "Toont een tekst op het apparaat gedurende enkele seconden.",
       "fields": {
         "text": {
           "name": "Tekst",
@@ -202,7 +202,7 @@
     },
     "speak": {
       "name": "Tekst uitspreken",
-      "description": "Leest een tekst hardop voor op de fotolijst.",
+      "description": "Leest een tekst hardop voor op het apparaat.",
       "fields": {
         "text": {
           "name": "Tekst",
@@ -212,7 +212,7 @@
     },
     "set_brightness": {
       "name": "Helderheid instellen",
-      "description": "Stelt de schermhelderheid van de fotolijst in.",
+      "description": "Stelt de schermhelderheid van het apparaat in.",
       "fields": {
         "value": {
           "name": "Helderheid",

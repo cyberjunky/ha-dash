@@ -1,4 +1,4 @@
-"""The screen of the frame as an image, taken through the control API while it is in use."""
+"""The screen of the device as an image, taken through the control API while it is in use."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from .device import device_info
 # A new screenshot is taken at most this often.
 SCREENSHOT_MAX_AGE = timedelta(minutes=5)
 # The entity counts as in use while someone requested the image within this window.
-# Only then does the background refresh take new screenshots; an unused entity costs the frame nothing.
+# Only then does the background refresh take new screenshots; an unused entity costs the device nothing.
 IN_USE_WINDOW = timedelta(minutes=15)
 
 
@@ -71,7 +71,7 @@ class DashScreenshot(ImageEntity):
             return await self._async_capture(force=False)
 
     async def _async_capture(self, force: bool) -> bytes | None:
-        """Asks the frame for a screenshot. A failed attempt keeps the previous picture."""
+        """Asks the device for a screenshot. A failed attempt keeps the previous picture."""
         now = dt_util.utcnow()
         last = self._attr_image_last_updated
         if not force and self._image is not None and last is not None and now - last < SCREENSHOT_MAX_AGE:

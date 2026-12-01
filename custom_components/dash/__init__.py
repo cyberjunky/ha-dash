@@ -1,4 +1,4 @@
-"""The Dash integration: monitor and control Dash kiosk apps on Frameo photo frames."""
+"""The Dash integration: monitor and control Dash kiosk apps on Android devices."""
 
 from __future__ import annotations
 

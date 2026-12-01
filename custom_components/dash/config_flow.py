@@ -58,7 +58,7 @@ class DashConfigFlow(ConfigFlow, domain=DOMAIN):
 
         if device_id:
             await self.async_set_unique_id(device_id)
-            # Already set up: if the frame got a new address, store it and stop.
+            # Already set up: if the device got a new address, store it and stop.
             self._abort_if_unique_id_configured(updates={CONF_HOST: self._host, CONF_PORT: self._port})
 
         self.context["title_placeholders"] = {"host": self._host}
@@ -67,7 +67,7 @@ class DashConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_zeroconf_confirm(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Asks for the control password of a frame found on the network."""
+        """Asks for the control password of a device found on the network."""
         errors: dict[str, str] = {}
 
         if user_input is not None:
@@ -86,7 +86,7 @@ class DashConfigFlow(ConfigFlow, domain=DOMAIN):
         )
 
     async def async_step_reauth(self, entry_data: dict[str, Any]) -> ConfigFlowResult:
-        """The app refused the password, usually because it was changed on the frame."""
+        """The app refused the password, usually because it was changed on the device."""
         return await self.async_step_reauth_confirm()
 
     async def async_step_reauth_confirm(
@@ -120,7 +120,7 @@ class DashConfigFlow(ConfigFlow, domain=DOMAIN):
     async def _create(
         self, status: dict[str, Any], host: str, port: int, password: str
     ) -> ConfigFlowResult:
-        """Creates the entry. The device id from the app is the unique id, so an address change is not a new frame."""
+        """Creates the entry. The device id from the app is the unique id, so an address change is not a new device."""
         device_id = _text(status.get("deviceId")) or f"{host}:{port}"
         await self.async_set_unique_id(device_id)
         self._abort_if_unique_id_configured(updates={CONF_HOST: host, CONF_PORT: port})

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "DASH",
-        "description": "Enter the address and control password of the app on the frame. The password is the one you set in the app's settings.",
+        "description": "Enter the address and control password of the app on the device. The password is the one you set in the app's settings.",
         "data": {
           "host": "Host or IP address",
           "port": "Port",
@@ -12,27 +12,27 @@
       },
       "zeroconf_confirm": {
         "title": "DASH found",
-        "description": "An app on the frame was found at {host}. Enter its control password to set it up.",
+        "description": "An app on the device was found at {host}. Enter its control password to set it up.",
         "data": {
           "password": "Control password"
         }
       },
       "reauth_confirm": {
         "title": "Log in again to DASH",
-        "description": "The control password of the app on {host} has changed, or is not known here yet. Enter the password that is now set on the frame (settings page, key icon). The default password is key@DASH.",
+        "description": "The control password of the app on {host} has changed, or is not known here yet. Enter the password that is now set on the device (settings page, key icon). The default password is key@DASH.",
         "data": {
           "password": "Control password"
         }
       }
     },
     "error": {
-      "cannot_connect": "Cannot reach the app on the frame",
+      "cannot_connect": "Cannot reach the app on the device",
       "invalid_auth": "Wrong control password",
-      "no_password": "No control password is set in the app on the frame",
+      "no_password": "No control password is set in the app on the device",
       "unknown": "Unexpected error"
     },
     "abort": {
-      "already_configured": "This frame is already set up",
+      "already_configured": "This device is already set up",
       "reauth_successful": "Logged in again"
     }
   },
@@ -172,7 +172,7 @@
   "services": {
     "command": {
       "name": "Send command",
-      "description": "Runs a remote command on the app on the frame.",
+      "description": "Runs a remote command on the app on the device.",
       "fields": {
         "command": {
           "name": "Command",
@@ -182,7 +182,7 @@
     },
     "set_start_url": {
       "name": "Set start URL",
-      "description": "Saves a new start URL and loads it on the frame.",
+      "description": "Saves a new start URL and loads it on the device.",
       "fields": {
         "url": {
           "name": "URL",
@@ -192,7 +192,7 @@
     },
     "show_message": {
       "name": "Show message",
-      "description": "Shows a text on the frame for a few seconds.",
+      "description": "Shows a text on the device for a few seconds.",
       "fields": {
         "text": {
           "name": "Text",
@@ -202,7 +202,7 @@
     },
     "speak": {
       "name": "Speak text",
-      "description": "Reads a text out loud on the frame.",
+      "description": "Reads a text out loud on the device.",
       "fields": {
         "text": {
           "name": "Text",
@@ -212,7 +212,7 @@
     },
     "set_brightness": {
       "name": "Set brightness",
-      "description": "Sets the screen brightness of the frame.",
+      "description": "Sets the screen brightness of the device.",
       "fields": {
         "value": {
           "name": "Brightness",

@@ -1,4 +1,4 @@
-"""The screen of the frame as a light: on and off, with brightness. Works with Adaptive Lighting."""
+"""The screen of the device as a light: on and off, with brightness. Works with Adaptive Lighting."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ async def async_setup_entry(
 
 
 class DashScreenLight(DashEntity, LightEntity):
-    """The screen of the frame. Off puts the screen off and keeps the brightness."""
+    """The screen of the device. Off puts the screen off and keeps the brightness."""
 
     _attr_translation_key = "screen"
     _attr_color_mode = ColorMode.BRIGHTNESS
