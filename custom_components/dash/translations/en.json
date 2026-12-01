@@ -71,31 +71,31 @@
         "name": "Battery full"
       },
       "power_save_mode": {
-        "name": "Power save mode"
+        "name": "Setting power save mode"
       },
       "wifi_connected": {
         "name": "Wi-Fi connected"
       },
       "device_admin": {
-        "name": "Admin rights set"
+        "name": "Setting admin rights"
       },
       "overlay_permission": {
-        "name": "Overlay rights set"
+        "name": "Setting overlay rights"
       },
       "write_settings_permission": {
-        "name": "Write settings rights set"
+        "name": "Setting write settings rights"
       },
       "remote_password_set": {
         "name": "Control password set"
       },
       "default_home_app": {
-        "name": "Default home app"
+        "name": "Setting default home app"
       },
       "speech_ready": {
-        "name": "Speech ready"
+        "name": "Setting speech ready"
       },
       "default_password": {
-        "name": "Default password changed (safe)"
+        "name": "Default password changed"
       }
     },
     "button": {

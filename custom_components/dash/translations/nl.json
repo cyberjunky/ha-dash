@@ -71,31 +71,31 @@
         "name": "Batterij vol"
       },
       "power_save_mode": {
-        "name": "Energiebesparing"
+        "name": "Instelling energiebesparing"
       },
       "wifi_connected": {
         "name": "Wi-Fi verbonden"
       },
       "device_admin": {
-        "name": "Admin rechten ingesteld"
+        "name": "Instelling admin-rechten"
       },
       "overlay_permission": {
-        "name": "Weergaverechten ingesteld"
+        "name": "Instelling weergaverechten"
       },
       "write_settings_permission": {
-        "name": "Systeeminstellingen-rechten ingesteld"
+        "name": "Instelling systeeminstellingen-rechten"
       },
       "remote_password_set": {
         "name": "Bedieningswachtwoord ingesteld"
       },
       "default_home_app": {
-        "name": "Standaard startscherm"
+        "name": "Instelling standaard startapp"
       },
       "speech_ready": {
-        "name": "Spraak klaar"
+        "name": "Instelling spraak klaar"
       },
       "default_password": {
-        "name": "Standaardwachtwoord gewijzigd (veilig)"
+        "name": "Standaardwachtwoord gewijzigd"
       }
     },
     "button": {
