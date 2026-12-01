@@ -123,12 +123,6 @@
       "load_start": {
         "name": "Load start URL"
       },
-      "screen_sleep": {
-        "name": "Sleep"
-      },
-      "screen_wake": {
-        "name": "Wake"
-      },
       "bring_to_foreground": {
         "name": "Bring to foreground"
       },

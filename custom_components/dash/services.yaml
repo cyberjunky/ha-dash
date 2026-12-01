@@ -14,8 +14,6 @@ command:
             - load_start
             - screen_on
             - screen_off
-            - screen_sleep
-            - screen_wake
             - bring_to_foreground
             - send_to_background
             - restart_app

@@ -22,8 +22,6 @@ COMMANDS: dict[str, str] = {
     "load_start": "/api/start/load",
     "screen_on": "/api/screen/on",
     "screen_off": "/api/screen/off",
-    "screen_sleep": "/api/screen/sleep",
-    "screen_wake": "/api/screen/wake",
     "bring_to_foreground": "/api/app/foreground",
     "send_to_background": "/api/app/background",
     "restart_app": "/api/app/restart",

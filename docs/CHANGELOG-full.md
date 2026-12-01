@@ -2,6 +2,11 @@
 
 All notable changes to the DASH Home Assistant integration (`custom_components/dash`).
 
+## 0.1.18
+
+### Breaking
+- The Sleep and Wake buttons and the `screen_sleep` and `screen_wake` commands are removed. Use the screen light entity to turn the screen on and off, or the Screen On and Screen Off buttons.
+
 ## 0.1.17
 
 ### New

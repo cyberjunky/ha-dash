@@ -41,7 +41,7 @@ After you change the password on the device, Home Assistant shows a re-authoriza
 | Image | Screenshot of the screen. While the image is in use (requested in the last 15 minutes) a new picture is taken at most every 5 minutes. When nobody looks at it, nothing is captured. |
 | Number | Brightness (0 to 255). |
 | Light | Screen. A combination of the screen on and off function and the brightness of the screen, so you can control both with one entity. Turning it on wakes the screen; turning it off puts the screen off and keeps the brightness. This makes automatic brightness possible through external integrations such as Adaptive Lighting. |
-| Button | Screen On, Screen Off, Sleep, Wake, Reload, Clear cache, Load start URL, Restart app, Open Android settings, Bring to foreground, Send to background. Screen Off uses device admin. |
+| Button | Screen On, Screen Off, Reload, Clear cache, Load start URL, Restart app, Open Android settings, Bring to foreground, Send to background. Screen Off uses device admin. |
 | Sensor | Start URL, battery level and temperature, free and total memory, internal storage, screen brightness and orientation, app version. |
 | Binary sensor | Screen on, plugged in, battery low and full, screen on, power save mode, device idle, Wi-Fi connected, device admin, draw over other apps, change system settings, control password set, default home app, speech ready. |
 

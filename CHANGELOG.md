@@ -1,8 +1,8 @@
 # Latest changes
 
-## 0.1.17
+## 0.1.18
 
-### New
-- Screen light entity: turns the screen of the device on and off, and sets its brightness. Works with Adaptive Lighting.
+### Breaking
+- The Sleep and Wake buttons and the `screen_sleep` and `screen_wake` commands are removed. Use the screen light entity to turn the screen on and off, or the Screen On and Screen Off buttons.
 
 Full history: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md)

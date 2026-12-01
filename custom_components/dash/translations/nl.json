@@ -123,12 +123,6 @@
       "load_start": {
         "name": "Startpagina laden"
       },
-      "screen_sleep": {
-        "name": "Slapen"
-      },
-      "screen_wake": {
-        "name": "Wekken"
-      },
       "bring_to_foreground": {
         "name": "Naar voren halen"
       },
