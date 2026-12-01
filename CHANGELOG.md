@@ -1,9 +1,8 @@
 # Latest changes
 
-## 0.1.22
+## 0.1.23
 
 ### Changed
-- The password sensor is now named Default password changed and has the safety class: it shows safe once the password is changed.
-- The Android settings the app needs are named Setting ... so they sort together. They have the problem class and show OK when set correctly.
+- The device takes the screen name set in the DashPort settings as its name in Home Assistant. Existing entity IDs stay the same.
 
 Full history: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md)
