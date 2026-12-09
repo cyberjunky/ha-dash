@@ -37,6 +37,11 @@
     }
   },
   "entity": {
+    "camera": {
+      "camera": {
+        "name": "Camera"
+      }
+    },
     "sensor": {
       "battery_level": {
         "name": "Batterijniveau"
@@ -58,9 +63,45 @@
       },
       "screen_orientation": {
         "name": "Schermoriëntatie"
+      },
+      "thermal_state": {
+        "name": "Warmtestatus"
+      },
+      "audio_state": {
+        "name": "Audiostatus"
+      },
+      "tilt": {
+        "name": "Kanteling"
+      },
+      "acceleration": {
+        "name": "Versnelling"
+      },
+      "last_motion": {
+        "name": "Laatste beweging"
       }
     },
     "binary_sensor": {
+      "camera_motion": {
+        "name": "Beweging in de ruimte"
+      },
+      "proximity": {
+        "name": "Nabij het scherm"
+      },
+      "page_loaded": {
+        "name": "Pagina geladen"
+      },
+      "app_foreground": {
+        "name": "App op de voorgrond"
+      },
+      "on_placeholder": {
+        "name": "Op placeholderpagina"
+      },
+      "keep_awake": {
+        "name": "Scherm blijft aan"
+      },
+      "ethernet_connected": {
+        "name": "Ethernet verbonden"
+      },
       "plugged_in": {
         "name": "Aan de lader"
       },
@@ -150,6 +191,11 @@
     "media_player": {
       "player": {
         "name": "Speler"
+      }
+    },
+    "switch": {
+      "webui": {
+        "name": "Webinterface"
       }
     }
   },

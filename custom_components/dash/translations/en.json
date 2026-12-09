@@ -37,6 +37,11 @@
     }
   },
   "entity": {
+    "camera": {
+      "camera": {
+        "name": "Camera"
+      }
+    },
     "sensor": {
       "battery_level": {
         "name": "Battery level"
@@ -58,9 +63,45 @@
       },
       "screen_orientation": {
         "name": "Screen orientation"
+      },
+      "thermal_state": {
+        "name": "Thermal state"
+      },
+      "audio_state": {
+        "name": "Audio state"
+      },
+      "tilt": {
+        "name": "Tilt"
+      },
+      "acceleration": {
+        "name": "Acceleration"
+      },
+      "last_motion": {
+        "name": "Last motion"
       }
     },
     "binary_sensor": {
+      "camera_motion": {
+        "name": "Motion in the room"
+      },
+      "proximity": {
+        "name": "Near the screen"
+      },
+      "page_loaded": {
+        "name": "Page loaded"
+      },
+      "app_foreground": {
+        "name": "App in foreground"
+      },
+      "on_placeholder": {
+        "name": "On placeholder page"
+      },
+      "keep_awake": {
+        "name": "Screen kept awake"
+      },
+      "ethernet_connected": {
+        "name": "Ethernet connected"
+      },
       "plugged_in": {
         "name": "Plugged in"
       },
@@ -150,6 +191,11 @@
     "media_player": {
       "player": {
         "name": "Player"
+      }
+    },
+    "switch": {
+      "webui": {
+        "name": "Web interface"
       }
     }
   },

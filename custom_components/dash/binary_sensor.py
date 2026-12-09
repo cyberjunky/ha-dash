@@ -16,7 +16,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import DOMAIN
 from .coordinator import DashCoordinator
-from .entity import DashEntity
+from .entity import ALL_PLATFORMS, ANDROID, IOS, DashEntity, is_available
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -25,6 +25,10 @@ class DashBinarySensorDescription(BinarySensorEntityDescription):
 
     data_key: str
     invert: bool = False
+    # The platforms that have this value: "android", "ios" or both.
+    platforms: tuple[str, ...] = ALL_PLATFORMS
+    # Only added when the app reports this capability, for example "camera" on iOS.
+    capability: str | None = None
 
 
 BINARY_SENSORS: tuple[DashBinarySensorDescription, ...] = (
@@ -48,12 +52,14 @@ BINARY_SENSORS: tuple[DashBinarySensorDescription, ...] = (
         data_key="batteryLow",
         device_class=BinarySensorDeviceClass.BATTERY,
         entity_registry_enabled_default=False,
+        platforms=(ANDROID,),
     ),
     DashBinarySensorDescription(
         key="battery_full",
         translation_key="battery_full",
         data_key="batteryFull",
         entity_registry_enabled_default=False,
+        platforms=(ANDROID,),
     ),
     DashBinarySensorDescription(
         key="power_save_mode",
@@ -78,6 +84,7 @@ BINARY_SENSORS: tuple[DashBinarySensorDescription, ...] = (
         device_class=BinarySensorDeviceClass.PROBLEM,
         invert=True,
         entity_category=EntityCategory.DIAGNOSTIC,
+        platforms=(ANDROID,),
     ),
     DashBinarySensorDescription(
         key="overlay_permission",
@@ -86,6 +93,7 @@ BINARY_SENSORS: tuple[DashBinarySensorDescription, ...] = (
         device_class=BinarySensorDeviceClass.PROBLEM,
         invert=True,
         entity_category=EntityCategory.DIAGNOSTIC,
+        platforms=(ANDROID,),
     ),
     DashBinarySensorDescription(
         key="write_settings_permission",
@@ -94,6 +102,7 @@ BINARY_SENSORS: tuple[DashBinarySensorDescription, ...] = (
         device_class=BinarySensorDeviceClass.PROBLEM,
         invert=True,
         entity_category=EntityCategory.DIAGNOSTIC,
+        platforms=(ANDROID,),
     ),
     DashBinarySensorDescription(
         key="remote_password_set",
@@ -108,6 +117,7 @@ BINARY_SENSORS: tuple[DashBinarySensorDescription, ...] = (
         device_class=BinarySensorDeviceClass.PROBLEM,
         invert=True,
         entity_category=EntityCategory.DIAGNOSTIC,
+        platforms=(ANDROID,),
     ),
     DashBinarySensorDescription(
         key="speech_ready",
@@ -117,6 +127,61 @@ BINARY_SENSORS: tuple[DashBinarySensorDescription, ...] = (
         invert=True,
         entity_category=EntityCategory.DIAGNOSTIC,
         entity_registry_enabled_default=False,
+        platforms=(ANDROID,),
+    ),
+    DashBinarySensorDescription(
+        key="camera_motion",
+        translation_key="camera_motion",
+        data_key="cameraMotion",
+        device_class=BinarySensorDeviceClass.MOTION,
+        platforms=(IOS,),
+        capability="camera",
+    ),
+    DashBinarySensorDescription(
+        key="proximity",
+        translation_key="proximity",
+        data_key="proximity",
+        platforms=(IOS,),
+        capability="proximity",
+    ),
+    DashBinarySensorDescription(
+        key="keep_awake",
+        translation_key="keep_awake",
+        data_key="keepAwake",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+        platforms=(IOS,),
+    ),
+    DashBinarySensorDescription(
+        key="ethernet_connected",
+        translation_key="ethernet_connected",
+        data_key="ethernetConnected",
+        device_class=BinarySensorDeviceClass.CONNECTIVITY,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+        platforms=(IOS,),
+    ),
+    # Page status of the Android app. Shown under Diagnostics, for monitoring many screens.
+    DashBinarySensorDescription(
+        key="page_loaded",
+        translation_key="page_loaded",
+        data_key="pageLoaded",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        platforms=(ANDROID,),
+    ),
+    DashBinarySensorDescription(
+        key="app_foreground",
+        translation_key="app_foreground",
+        data_key="appForeground",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        platforms=(ANDROID,),
+    ),
+    DashBinarySensorDescription(
+        key="on_placeholder",
+        translation_key="on_placeholder",
+        data_key="onPlaceholder",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        platforms=(ANDROID,),
     ),
 )
 
@@ -125,7 +190,12 @@ async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
     coordinator: DashCoordinator = hass.data[DOMAIN][entry.entry_id].coordinator
-    async_add_entities(DashBinarySensor(coordinator, entry, desc) for desc in BINARY_SENSORS)
+    status = coordinator.data or {}
+    async_add_entities(
+        DashBinarySensor(coordinator, entry, desc)
+        for desc in BINARY_SENSORS
+        if is_available(status, desc.platforms, desc.capability)
+    )
 
 
 class DashBinarySensor(DashEntity, BinarySensorEntity):

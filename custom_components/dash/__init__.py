@@ -36,11 +36,13 @@ from .ws import DashSocket
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
     Platform.BUTTON,
+    Platform.CAMERA,
     Platform.IMAGE,
     Platform.LIGHT,
     Platform.MEDIA_PLAYER,
     Platform.NUMBER,
     Platform.SENSOR,
+    Platform.SWITCH,
     Platform.TEXT,
 ]
 
@@ -70,7 +72,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     # Keep the device link (configuration URL) in step with the current address.
     dr.async_get(hass).async_get_or_create(
-        config_entry_id=entry.entry_id, **device_info(entry, coordinator.data)
+        config_entry_id=entry.entry_id, **device_info(entry, coordinator.data).as_dict()
     )
     entry.async_on_unload(entry.add_update_listener(_async_entry_updated))
 

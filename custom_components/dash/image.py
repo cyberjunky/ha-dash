@@ -27,6 +27,9 @@ async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
     runtime = hass.data[DOMAIN][entry.entry_id]
+    # The iOS app has no screenshot endpoint, so there is no image entity for it.
+    if (runtime.coordinator.data or {}).get("platform") == "ios":
+        return
     async_add_entities([DashScreenshot(hass, entry, runtime.api, runtime.coordinator.data)])
 
 

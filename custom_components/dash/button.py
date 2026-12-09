@@ -4,19 +4,29 @@ from __future__ import annotations
 
 from homeassistant.components.button import ButtonEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import COMMANDS, DOMAIN
+from .const import ANDROID_ONLY_COMMANDS, COMMANDS, DOMAIN
 from .coordinator import DashCoordinator
-from .entity import DashEntity
+from .entity import ANDROID, DashEntity, platform_of
+
+# The buttons in the Controls section. Every other command goes to Configuration.
+# Screen On and Screen Off stay in Controls, but are disabled by default.
+CONTROL_COMMANDS = frozenset({"load_start", "screen_on", "screen_off"})
 
 
 async def async_setup_entry(
     hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
     coordinator: DashCoordinator = hass.data[DOMAIN][entry.entry_id].coordinator
-    async_add_entities(DashButton(coordinator, entry, command) for command in COMMANDS)
+    on_android = platform_of(coordinator.data or {}) == ANDROID
+    async_add_entities(
+        DashButton(coordinator, entry, command)
+        for command in COMMANDS
+        if on_android or command not in ANDROID_ONLY_COMMANDS
+    )
 
 
 class DashButton(DashEntity, ButtonEntity):
@@ -26,6 +36,8 @@ class DashButton(DashEntity, ButtonEntity):
         super().__init__(coordinator, entry, f"button_{command}")
         self._command = command
         self._attr_translation_key = command
+        if command not in CONTROL_COMMANDS:
+            self._attr_entity_category = EntityCategory.CONFIG
         if command in ("screen_on", "screen_off"):
             self._attr_entity_registry_enabled_default = False
 

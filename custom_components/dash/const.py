@@ -26,6 +26,9 @@ COMMANDS: dict[str, str] = {
     "android_settings": "/api/android/settings",
 }
 
+# Commands that only the Android app has. They get no button on the iOS app.
+ANDROID_ONLY_COMMANDS = frozenset({"android_settings"})
+
 SERVICE_COMMAND = "command"
 SERVICE_LOAD_PAGE = "load_page"
 SERVICE_LOAD_START_PAGE = "load_start_page"

@@ -40,6 +40,6 @@ class DashCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         if self.config_entry is not None:
             dr.async_get(self.hass).async_get_or_create(
                 config_entry_id=self.config_entry.entry_id,
-                **device_info(self.config_entry, status),
+                **device_info(self.config_entry, status).as_dict(),
             )
         return status

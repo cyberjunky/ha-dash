@@ -17,20 +17,35 @@ NO_MAC = "02:00:00:00:00:00"
 def device_info(entry: ConfigEntry, status: dict[str, Any] | None = None) -> DeviceInfo:
     """One device per Dash app. The static facts come from the status when the app has sent them."""
     status = status or {}
+    ios = _text(status, "platform") == "ios"
     info = DeviceInfo(
         identifiers={(DOMAIN, entry.entry_id)},
         name=_text(status, "screenName") or entry.title or "Dash",
         manufacturer=_text(status, "manufacturer") or "Dash",
         model=_text(status, "model") or DEFAULT_MODEL,
-        sw_version=_text(status, "appVersion") or None,
-        hw_version=_hardware(status) or None,
+        sw_version=_software(status, ios) or None,
+        hw_version=(_ios_hardware(status) if ios else _hardware(status)) or None,
         serial_number=_text(status, "deviceId") or None,
         configuration_url=f"http://{entry.data[CONF_HOST]}:{entry.data[CONF_PORT]}/",
     )
     mac = _text(status, "macAddress").lower()
     if mac and mac != NO_MAC.lower():
-        info["connections"] = {(CONNECTION_NETWORK_MAC, mac)}
+        info.connections = {(CONNECTION_NETWORK_MAC, mac)}
     return info
+
+
+def _software(status: dict[str, Any], ios: bool) -> str:
+    """The app version. On iOS it reads 'DASH App: iOS <version>', as shown in the device info."""
+    version = _text(status, "appVersion")
+    if ios and version:
+        return f"DASH App: iOS {version}"
+    return version
+
+
+def _ios_hardware(status: dict[str, Any]) -> str:
+    """The iOS version of the device, for example 'iOS 18.2'."""
+    os_version = _text(status, "osVersion")
+    return f"iOS {os_version}" if os_version else ""
 
 
 def _hardware(status: dict[str, Any]) -> str:

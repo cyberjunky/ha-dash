@@ -30,6 +30,7 @@ class DashBrightness(DashEntity, NumberEntity):
 
     def __init__(self, coordinator: DashCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator, entry, "brightness")
+        self._attr_entity_registry_enabled_default = False
 
     @property
     def native_value(self) -> float | None:

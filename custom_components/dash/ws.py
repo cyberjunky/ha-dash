@@ -11,6 +11,7 @@ from aiohttp import ClientError
 
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
+from .api import DigestAuth, parse_challenge
 from .const import LOGGER
 from .coordinator import DashCoordinator
 
@@ -27,20 +28,22 @@ class DashSocket:
         self._coordinator = coordinator
         self._session = async_get_clientsession(hass)
         self._url = f"ws://{host}:{port}/ws"
-        self._password = password
+        self._auth = DigestAuth(password)
 
     async def run(self) -> None:
         """Connects, reads, and reconnects with a growing pause. Stops only when the entry unloads."""
         backoff = MIN_BACKOFF
+        answered = False
         while True:
             try:
                 async with self._session.ws_connect(
                     self._url,
-                    headers={"X-Token": self._password},
+                    headers=self._auth.headers("GET", "/ws"),
                     heartbeat=HEARTBEAT,
                     timeout=10,
                 ) as ws:
                     backoff = MIN_BACKOFF
+                    answered = False
                     async for msg in ws:
                         if msg.type == aiohttp.WSMsgType.TEXT:
                             self._handle(msg.data)
@@ -48,7 +51,14 @@ class DashSocket:
                             break
             except aiohttp.WSServerHandshakeError as err:
                 if err.status == 401:
+                    challenge = parse_challenge((err.headers or {}).get("WWW-Authenticate", ""))
+                    if challenge is not None and not answered:
+                        # The app sent a challenge: answer it right away, once per attempt
+                        self._auth.set_challenge(challenge)
+                        answered = True
+                        continue
                     LOGGER.warning("DASH websocket refused the control password")
+                    self._auth.clear()
                     self._coordinator.config_entry.async_start_reauth(self._hass)
                     self._set_connected(False)
                     return
