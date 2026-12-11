@@ -4,7 +4,7 @@
 # ///
 """A stand-in for the DASH app on an Android device, for trying the integration without one.
 
-It serves the same control API (port 8080, password in the X-Token header), pushes its state
+It serves the same control API (port 8080, Digest authentication with SHA-256), pushes its state
 over the websocket at /ws, returns a PNG for the screenshot, and announces itself over mDNS as
 _dashport._tcp, so Home Assistant finds it under Settings -> Devices & services.
 
@@ -24,6 +24,8 @@ import hashlib
 import json
 import logging
 import random
+import re
+import secrets
 import signal
 import socket
 import struct
@@ -36,6 +38,9 @@ from zeroconf.asyncio import AsyncServiceInfo, AsyncZeroconf
 
 DEFAULT_PASSWORD = "key@DASH"
 SERVICE_TYPE = "_dashport._tcp.local."
+DIGEST_USERNAME = "dash"
+DIGEST_REALM = "dash"
+_DIGEST_PARAM = re.compile(r'(\w+)=(?:"([^"]*)"|([^,\s]+))')
 LOG = logging.getLogger("dash-simulator")
 
 
@@ -46,6 +51,7 @@ class Simulator:
         self.password = password
         self.port = port
         self.sockets: set[web.WebSocketResponse] = set()
+        self.nonce = secrets.token_hex(16)
         mac = hashlib.md5(device_id.encode()).hexdigest()[:12]
         self.state: dict[str, Any] = {
             # Static facts about the device
@@ -53,7 +59,7 @@ class Simulator:
             "screenName": name,
             "manufacturer": "Simulator",
             "model": "DASH simulator",
-            "appVersion": "0.2.0-sim",
+            "appVersion": "0.3.0-sim",
             "processor": "sim64",
             "cpuCores": 8,
             "cpuAbi": "arm64-v8a",
@@ -61,6 +67,10 @@ class Simulator:
             "macAddress": ":".join(mac[i : i + 2] for i in range(0, 12, 2)),
             # The screen and the app
             "url": "https://www.home-assistant.io/",
+            "webuiEnabled": True,
+            "pageLoaded": True,
+            "appForeground": True,
+            "onPlaceholder": False,
             "screenOn": True,
             "screenBrightness": 180,
             "screenOrientation": "landscape",
@@ -110,13 +120,39 @@ class Simulator:
 
     @web.middleware
     async def auth(self, request: web.Request, handler: Any) -> web.StreamResponse:
-        """The app answers 503 without a password, and 401 for a wrong one."""
+        """The app answers 503 without a password, and 401 with a Digest challenge otherwise."""
         if not self.password:
             return web.json_response({"error": "No control password is set"}, status=503)
-        if request.headers.get("X-Token") != self.password:
-            LOG.warning("Refused %s %s: wrong password", request.method, request.path)
-            return web.json_response({"error": "Wrong control password"}, status=401)
+        header = request.headers.get("Authorization", "")
+        if not self._digest_ok(request.method, request.path_qs, header):
+            if header:
+                LOG.warning("Refused %s %s: wrong password", request.method, request.path)
+            challenge = (
+                f'Digest realm="{DIGEST_REALM}", nonce="{self.nonce}", qop="auth", algorithm=SHA-256'
+            )
+            return web.json_response(
+                {"error": "Wrong control password"},
+                status=401,
+                headers={"WWW-Authenticate": challenge},
+            )
         return await handler(request)
+
+    def _digest_ok(self, method: str, uri: str, header: str) -> bool:
+        """Checks a Digest answer (RFC 7616, SHA-256, qop=auth) against the password."""
+        if not header.lower().startswith("digest "):
+            return False
+        params = {
+            m.group(1).lower(): m.group(2) if m.group(2) is not None else m.group(3)
+            for m in _DIGEST_PARAM.finditer(header[len("digest ") :])
+        }
+        if params.get("nonce") != self.nonce or params.get("uri") != uri:
+            return False
+        ha1 = _sha256(f"{DIGEST_USERNAME}:{DIGEST_REALM}:{self.password}")
+        ha2 = _sha256(f"{method}:{uri}")
+        expected = _sha256(
+            f"{ha1}:{self.nonce}:{params.get('nc', '')}:{params.get('cnonce', '')}:auth:{ha2}"
+        )
+        return secrets.compare_digest(expected, params.get("response", ""))
 
     async def status(self, request: web.Request) -> web.Response:
         return web.json_response(self.state)
@@ -149,6 +185,8 @@ class Simulator:
                 if not str(form.get("url", "")).startswith(("http://", "https://")):
                     return _error("url must start with http:// or https://")
                 LOG.info("Showing %s", form["url"])
+            case "webui":
+                await self.change(webuiEnabled=form.get("enabled") == "true")
             case "volume":
                 await self._volume(form)
             case "message":
@@ -216,6 +254,10 @@ class Simulator:
                 batteryTemperature=round(28 + random.random() * 4, 1),
                 freeMemory=1300 + random.randint(0, 300),
             )
+
+
+def _sha256(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
 
 
 def _int(value: Any) -> int | None:
