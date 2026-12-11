@@ -5,7 +5,7 @@ from __future__ import annotations
 from unittest.mock import AsyncMock
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.dash.api import DashError
 from custom_components.dash.const import DOMAIN
@@ -139,6 +139,7 @@ async def test_set_config_returns_response(
         ("light", "screen_light", "turn_off", {}),
     ],
 )
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
 async def test_entity_action_failure(
     hass: HomeAssistant,
     mock_api: AsyncMock,
@@ -172,6 +173,7 @@ async def test_text_rejects_non_web_address(
     mock_api.post.assert_not_awaited()
 
 
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
 async def test_websocket_loss_makes_entities_unavailable(
     hass: HomeAssistant, mock_api: AsyncMock, config_entry: MockConfigEntry
 ) -> None:
