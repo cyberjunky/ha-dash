@@ -77,7 +77,13 @@
         "name": "Screen orientation"
       },
       "thermal_state": {
-        "name": "Thermal state"
+        "name": "Thermal state",
+        "state": {
+          "nominal": "Nominal",
+          "fair": "Fair",
+          "serious": "Serious",
+          "critical": "Critical"
+        }
       },
       "audio_state": {
         "name": "Audio state"
@@ -340,6 +346,12 @@
     },
     "no_volume_max": {
       "message": "DASH does not report the volume maximum yet"
+    }
+  },
+  "issues": {
+    "default_password": {
+      "title": "{name} uses the default control password",
+      "description": "The DASH app on {name} still uses its default control password, which anyone can look up. Anyone on your network can then control the screen.\n\nSet a new control password in the DASH app on the device. Home Assistant then asks for the new password, and this message goes away."
     }
   }
 }

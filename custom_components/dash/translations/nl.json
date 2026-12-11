@@ -77,7 +77,13 @@
         "name": "Schermoriëntatie"
       },
       "thermal_state": {
-        "name": "Warmtestatus"
+        "name": "Warmtestatus",
+        "state": {
+          "nominal": "Normaal",
+          "fair": "Licht verhoogd",
+          "serious": "Hoog",
+          "critical": "Kritiek"
+        }
       },
       "audio_state": {
         "name": "Audiostatus"
@@ -340,6 +346,12 @@
     },
     "no_volume_max": {
       "message": "DASH geeft het maximale volume nog niet door"
+    }
+  },
+  "issues": {
+    "default_password": {
+      "title": "{name} gebruikt het standaard bedieningswachtwoord",
+      "description": "De DASH-app op {name} gebruikt nog het standaard bedieningswachtwoord, dat iedereen kan opzoeken. Iedereen op je netwerk kan het scherm dan bedienen.\n\nStel een nieuw bedieningswachtwoord in de DASH-app op het apparaat in. Home Assistant vraagt daarna om het nieuwe wachtwoord, en deze melding verdwijnt."
     }
   }
 }

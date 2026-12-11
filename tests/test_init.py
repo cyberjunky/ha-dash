@@ -16,6 +16,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import issue_registry as ir
 
 pytestmark = pytest.mark.usefixtures("mock_socket")
 
@@ -190,3 +191,26 @@ async def test_websocket_loss_makes_entities_unavailable(
     socket._handle('{"screenBrightness": 30}')
     await hass.async_block_till_done()
     assert hass.states.get(entity_id).state == "30.0"
+
+
+async def test_default_password_repair(
+    hass: HomeAssistant, mock_api: AsyncMock, config_entry: MockConfigEntry
+) -> None:
+    """A repair shows while the app uses its default password, and goes once it is changed."""
+    mock_api.get_status.return_value = {"screenName": "Hallway", "remotePasswordDefault": True}
+    await _setup(hass, config_entry)
+    issues = ir.async_get(hass)
+    issue_id = f"default_password_{config_entry.entry_id}"
+    assert issues.async_get_issue(DOMAIN, issue_id) is not None
+
+    socket = DashSocket(hass, config_entry.runtime_data.coordinator, "192.168.1.50", 8080, "x")
+    socket._handle('{"remotePasswordDefault": false}')
+    await hass.async_block_till_done()
+    assert issues.async_get_issue(DOMAIN, issue_id) is None
+
+    socket._handle('{"remotePasswordDefault": true}')
+    await hass.async_block_till_done()
+    assert issues.async_get_issue(DOMAIN, issue_id) is not None
+
+    assert await hass.config_entries.async_remove(config_entry.entry_id)
+    assert issues.async_get_issue(DOMAIN, issue_id) is None

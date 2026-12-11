@@ -161,6 +161,8 @@ SENSORS: tuple[DashSensorDescription, ...] = (
         key="thermal_state",
         translation_key="thermal_state",
         data_key="thermalState",
+        device_class=SensorDeviceClass.ENUM,
+        options=list(THERMAL_STATES),
         value_fn=_thermal_state,
         platforms=(IOS,),
     ),

@@ -8,10 +8,11 @@ import voluptuous as vol
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_PORT, Platform
-from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
+from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.typing import ConfigType
 
 from .api import DashApi, DashError
@@ -73,6 +74,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: DashConfigEntry) -> bool
         config_entry_id=entry.entry_id, **device_info(entry, coordinator.data).as_dict()
     )
 
+    _track_default_password(hass, entry, coordinator)
+
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
@@ -80,6 +83,40 @@ async def async_setup_entry(hass: HomeAssistant, entry: DashConfigEntry) -> bool
 async def async_unload_entry(hass: HomeAssistant, entry: DashConfigEntry) -> bool:
     """Unload the entities. The websocket task stops with the entry."""
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: DashConfigEntry) -> None:
+    """A removed device leaves no repair behind."""
+    ir.async_delete_issue(hass, DOMAIN, _default_password_issue(entry))
+
+
+def _default_password_issue(entry: DashConfigEntry) -> str:
+    return f"default_password_{entry.entry_id}"
+
+
+def _track_default_password(
+    hass: HomeAssistant, entry: DashConfigEntry, coordinator: DashCoordinator
+) -> None:
+    """Shows a repair while the app still uses its default control password, which anyone can look up."""
+    issue_id = _default_password_issue(entry)
+
+    @callback
+    def _check() -> None:
+        if (coordinator.data or {}).get("remotePasswordDefault") is True:
+            ir.async_create_issue(
+                hass,
+                DOMAIN,
+                issue_id,
+                is_fixable=False,
+                severity=ir.IssueSeverity.WARNING,
+                translation_key="default_password",
+                translation_placeholders={"name": entry.title},
+            )
+        else:
+            ir.async_delete_issue(hass, DOMAIN, issue_id)
+
+    _check()
+    entry.async_on_unload(coordinator.async_add_listener(_check))
 
 
 def _loaded_entries(hass: HomeAssistant) -> dict[str, DashConfigEntry]:
