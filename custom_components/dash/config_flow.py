@@ -11,19 +11,23 @@ from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_PORT
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .api import DashApi, DashError
 from .const import DEFAULT_PORT, DOMAIN, LOGGER
 
+# The control password is typed in a password field, so it is not shown on screen.
+PASSWORD_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
+
 STEP_USER_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_HOST): str,
         vol.Required(CONF_PORT, default=DEFAULT_PORT): cv.port,
-        vol.Required(CONF_PASSWORD): str,
+        vol.Required(CONF_PASSWORD): PASSWORD_SELECTOR,
     }
 )
-STEP_PASSWORD_SCHEMA = vol.Schema({vol.Required(CONF_PASSWORD): str})
+STEP_PASSWORD_SCHEMA = vol.Schema({vol.Required(CONF_PASSWORD): PASSWORD_SELECTOR})
 
 KNOWN_ERRORS = {"cannot_connect", "invalid_auth", "no_password"}
 
@@ -159,7 +163,9 @@ class DashConfigFlow(ConfigFlow, domain=DOMAIN):
         await self.async_set_unique_id(device_id)
         self._abort_if_unique_id_configured(updates={CONF_HOST: host, CONF_PORT: port})
         data = {CONF_HOST: host, CONF_PORT: port, CONF_PASSWORD: password}
-        return self.async_create_entry(title=f"Dash {host}", data=data)
+        # The screen name from the app, so the entry and the device carry the same name.
+        title = _text(status.get("screenName")).strip() or f"DASH {host}"
+        return self.async_create_entry(title=title, data=data)
 
 
 async def _try_validate(

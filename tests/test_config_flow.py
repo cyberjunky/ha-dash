@@ -47,6 +47,7 @@ async def test_user_flow(hass: HomeAssistant, mock_api: AsyncMock) -> None:
 
     result = await hass.config_entries.flow.async_configure(result["flow_id"], USER_INPUT)
     assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["title"] == "Hallway"
     assert result["data"] == USER_INPUT
     assert result["result"].unique_id == DEVICE_ID
 
